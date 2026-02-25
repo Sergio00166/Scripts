@@ -12,7 +12,7 @@ def launch_job(command):
 
 def mkv2webm(file):
     new_filename = ".".join(file[::-1].split(".")[1:])[::-1]+".webm"
-    return f'ffmpeg -i "{file}" -map 0:v:0 -map 0:a:0 -map_metadata 0 -map_chapters 0 -c copy -c:a opus -strict -2 "{new_filename}"'
+    return f'ffmpeg -i "{file}" -map 0:v:0 -map 0:a:0 -map_metadata 0 -map_chapters 0 -c copy -c:a libopus "{new_filename}"'
 
 def extsubs(file):
     new_filename = ".".join(file[::-1].split(".")[1:])[::-1]+".mks"
@@ -22,7 +22,7 @@ def extthumb(file):
     makedirs(".thumbnails", exist_ok=True)
     new_filename = ".".join(file[::-1].split(".")[1:])[::-1]+".webp"
     new_filename = ".thumbnails"+sep+new_filename
-    return f'ffmpeg -ss 30 -i "{file}" -frames:v 1 -vf "scale=1280:720" "{new_filename}"'
+    return f'ffmpeg -ss 90 -i "{file}" -frames:v 1 -vf "scale=1280:720" "{new_filename}"'
 
 def remove_name(file):
     return f'mkvpropedit "{file}" -e info -d title'
