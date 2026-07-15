@@ -28,7 +28,7 @@ for x in range(1, items + 1):
     idx = f'0{x}' if x < 10 else str(x)
     file.write(f'mkdir "{tmp_path}/source/{idx}"\n')
 
-    for sub in range(0, subs_count + 1):
+    for sub in range(0, subs_count):
         cmd = f'ffmpeg -i "{subtitles}/{idx}.mkv" -map 0:s:{sub} -c copy "{tmp_path}/source/{idx}/{sub}.ass"'
         file.write(cmd + "\n")
 
@@ -37,8 +37,8 @@ for x in range(1, items + 1):
     idx = f'0{x}' if x < 10 else str(x)
     file.write(f'mkdir "{tmp_path}/synced/{idx}"\n')
 
-    for sub in range(0, subs_count + 1):
-        cmd = f'{alass_path} "{tmp_path}/reference/{idx}.ass" "{tmp_path}/source/{idx}/{sub}.ass" "{tmp_path}/synced/{idx}/{sub}.ass"'
+    for sub in range(0, subs_count):
+        cmd = f'{alass_path} "{tmp_path}/reference/{idx}.ass" "{tmp_path}/source/{idx}/{sub}.ass" "{tmp_path}/synced/{idx}/{sub}.ass" --no-split'
         file.write(cmd + "\n")
 
 
